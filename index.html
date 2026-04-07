@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Grammar Exercises – Elementary</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dust-blue-darkest: #2c3e50;
+    --dust-blue-dark:    #4a6274;
+    --dust-blue-mid:     #6d8fa3;
+    --dust-blue-soft:    #9ab4c5;
+    --dust-blue-light:   #c4d8e4;
+    --dust-blue-pale:    #deeaf2;
+    --dust-blue-frost:   #eef4f8;
+    --dust-blue-white:   #f6fafd;
+    --accent-warm:       #e07b54;
+    --accent-sage:       #7aab8a;
+    --accent-gold:       #c9a84c;
+    --text-dark:         #1e2d38;
+    --text-body:         #3a5263;
+    --text-muted:        #6d8fa3;
+    --correct:           #4a9e6e;
+    --incorrect:         #c0504a;
+    --correct-bg:        #d6f0e2;
+    --incorrect-bg:      #f8dedd;
+    --neutral-bg:        #eef4f8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--dust-blue-frost);
+    color: var(--text-dark);
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  /* ── Header ── */
+  header {
+    background: linear-gradient(135deg, var(--dust-blue-darkest) 0%, var(--dust-blue-dark) 60%, var(--dust-blue-mid) 100%);
+    padding: 48px 32px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 30%, rgba(154,180,197,.18) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.25);
+    color: var(--dust-blue-pale);
+    font-size: 11px; font-weight: 800; letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 5px 16px; border-radius: 20px;
+    margin-bottom: 18px;
+  }
+  header h1 {
+    font-family: 'Lora', serif;
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 600; color: #fff;
+    line-height: 1.2; margin-bottom: 12px;
+  }
+  header p {
+    color: var(--dust-blue-light);
+    font-size: 15px; max-width: 560px; margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* ── Grammar Box ── */
+  .grammar-box {
+    max-width: 820px; margin: 36px auto 0;
+    background: #fff;
+    border: 1.5px solid var(--dust-blue-light);
+    border-radius: 18px;
+    padding: 28px 32px;
+    box-shadow: 0 4px 24px rgba(44,62,80,.08);
+  }
+  .grammar-box h2 {
+    font-family: 'Lora', serif;
+    font-size: 17px; color: var(--dust-blue-dark);
+    margin-bottom: 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .grammar-box h2 span.icon { font-size: 20px; }
+  .grammar-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media(max-width:600px){ .grammar-grid { grid-template-columns: 1fr; } }
+  .grammar-card {
+    background: var(--dust-blue-frost);
+    border-left: 4px solid var(--dust-blue-mid);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .grammar-card h3 {
+    font-size: 13px; font-weight: 800;
+    letter-spacing: 1px; text-transform: uppercase;
+    color: var(--dust-blue-dark); margin-bottom: 10px;
+  }
+  .grammar-card table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .grammar-card table td { padding: 4px 6px; color: var(--text-body); }
+  .grammar-card table td:first-child {
+    font-weight: 700; color: var(--dust-blue-dark);
+    white-space: nowrap; padding-right: 12px;
+  }
+  .grammar-card .example {
+    margin-top: 10px; padding: 8px 12px;
+    background: rgba(109,143,163,.1);
+    border-radius: 7px;
+    font-size: 13px; color: var(--text-body);
+    font-style: italic;
+  }
+  .grammar-card .example strong { font-style: normal; color: var(--dust-blue-dark); }
+
+  /* ── Page layout ── */
+  .page { max-width: 820px; margin: 0 auto; padding: 0 20px; }
+
+  /* ── Section ── */
+  .section {
+    margin-top: 36px;
+    background: #fff;
+    border: 1.5px solid var(--dust-blue-light);
+    border-radius: 18px;
+    padding: 28px 32px;
+    box-shadow: 0 4px 24px rgba(44,62,80,.06);
+  }
+  .section-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 22px; padding-bottom: 14px;
+    border-bottom: 1.5px solid var(--dust-blue-pale);
+  }
+  .section-num {
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: var(--dust-blue-dark);
+    color: #fff; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 800;
+  }
+  .section-header div h2 {
+    font-size: 17px; font-weight: 700; color: var(--text-dark);
+  }
+  .section-header div p {
+    font-size: 13px; color: var(--text-muted); margin-top: 2px;
+  }
+
+  /* ── Items ── */
+  .item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--dust-blue-frost);
+    position: relative;
+  }
+  .item:last-child { border-bottom: none; }
+  .item-num {
+    min-width: 26px; height: 26px;
+    background: var(--dust-blue-pale);
+    color: var(--dust-blue-dark);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; margin-top: 1px;
+  }
+  .item-body { flex: 1; }
+  .item-body label {
+    display: block;
+    font-size: 15px; color: var(--text-body);
+    line-height: 1.6; cursor: pointer;
+  }
+  .item-body label strong { color: var(--dust-blue-dark); }
+
+  /* ── Fill-in blank ── */
+  .blank {
+    display: inline-block;
+    border: none; border-bottom: 2px solid var(--dust-blue-soft);
+    background: var(--dust-blue-frost);
+    color: var(--text-dark);
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px; font-weight: 700;
+    padding: 3px 10px;
+    min-width: 80px; text-align: center;
+    border-radius: 6px 6px 0 0;
+    outline: none;
+    transition: border-color .2s, background .2s;
+  }
+  .blank:focus { border-bottom-color: var(--dust-blue-dark); background: #fff; }
+  .blank.correct  { border-bottom-color: var(--correct);  background: var(--correct-bg);  color: var(--correct);  }
+  .blank.incorrect{ border-bottom-color: var(--incorrect); background: var(--incorrect-bg); color: var(--incorrect); }
+
+  /* ── Multiple choice ── */
+  .options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .option-btn {
+    background: var(--dust-blue-frost);
+    border: 1.5px solid var(--dust-blue-light);
+    color: var(--text-body);
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px; font-weight: 600;
+    padding: 7px 18px; border-radius: 20px;
+    cursor: pointer;
+    transition: all .18s;
+  }
+  .option-btn:hover { background: var(--dust-blue-pale); border-color: var(--dust-blue-mid); }
+  .option-btn.selected { background: var(--dust-blue-mid); border-color: var(--dust-blue-dark); color: #fff; }
+  .option-btn.correct  { background: var(--correct-bg);  border-color: var(--correct);  color: var(--correct);  pointer-events:none; font-weight:800; }
+  .option-btn.incorrect{ background: var(--incorrect-bg); border-color: var(--incorrect); color: var(--incorrect); pointer-events:none; }
+  .option-btn.reveal-correct { background: var(--correct-bg); border-color: var(--correct); color: var(--correct); font-weight:800; }
+
+  /* ── Dropdown ── */
+  .inline-select {
+    display: inline-block;
+    border: none; border-bottom: 2px solid var(--dust-blue-soft);
+    background: var(--dust-blue-frost);
+    color: var(--text-body);
+    font-family: 'Nunito', sans-serif;
+    font-size: 14.5px; font-weight: 700;
+    padding: 3px 28px 3px 10px;
+    border-radius: 6px 6px 0 0;
+    cursor: pointer; outline: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236d8fa3' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    transition: border-color .2s;
+  }
+  .inline-select:focus { border-bottom-color: var(--dust-blue-dark); }
+  .inline-select.correct  { border-bottom-color: var(--correct);  background-color: var(--correct-bg);  color: var(--correct); }
+  .inline-select.incorrect{ border-bottom-color: var(--incorrect); background-color: var(--incorrect-bg); color: var(--incorrect); }
+
+  /* ── Feedback ── */
+  .feedback-inline {
+    font-size: 13px; margin-top: 6px; display: none;
+    padding: 5px 10px; border-radius: 6px;
+    line-height: 1.5;
+  }
+  .feedback-inline.show { display: block; }
+  .feedback-inline.correct  { background: var(--correct-bg);  color: var(--correct); }
+  .feedback-inline.incorrect{ background: var(--incorrect-bg); color: var(--incorrect); }
+
+  /* ── Score bar ── */
+  .score-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(246,250,253,.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--dust-blue-light);
+    padding: 10px 20px;
+    display: flex; align-items: center; justify-content: center; gap: 20px;
+  }
+  .score-label { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+  .score-display {
+    font-size: 18px; font-weight: 800; color: var(--dust-blue-dark);
+    min-width: 60px; text-align: center;
+  }
+
+  /* ── Buttons ── */
+  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+  .btn {
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px; font-weight: 800;
+    padding: 11px 26px; border-radius: 24px;
+    border: none; cursor: pointer;
+    transition: all .18s; letter-spacing: .4px;
+  }
+  .btn-primary {
+    background: var(--dust-blue-dark); color: #fff;
+    box-shadow: 0 3px 12px rgba(74,98,116,.25);
+  }
+  .btn-primary:hover { background: var(--dust-blue-darkest); box-shadow: 0 5px 18px rgba(44,62,80,.3); }
+  .btn-secondary {
+    background: var(--dust-blue-pale); color: var(--dust-blue-dark);
+    border: 1.5px solid var(--dust-blue-light);
+  }
+  .btn-secondary:hover { background: var(--dust-blue-light); }
+
+  /* ── Result panel ── */
+  #result-panel {
+    display: none; max-width: 820px; margin: 28px auto 0;
+    padding: 0 20px;
+  }
+  #result-panel .result-card {
+    background: var(--dust-blue-dark);
+    color: #fff; border-radius: 18px;
+    padding: 32px 36px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(44,62,80,.18);
+  }
+  #result-panel .result-card h2 {
+    font-family: 'Lora', serif; font-size: 26px;
+    margin-bottom: 8px;
+  }
+  #result-panel .result-card .big-score {
+    font-size: 54px; font-weight: 800;
+    line-height: 1; margin: 16px 0 8px;
+    color: var(--dust-blue-pale);
+  }
+  #result-panel .result-card p { font-size: 15px; color: var(--dust-blue-light); line-height: 1.6; }
+
+  /* ── Error answer hint ── */
+  .answer-hint {
+    font-size: 12.5px; color: var(--text-muted);
+    margin-top: 4px; display: none;
+  }
+  .answer-hint.show { display: block; }
+  .answer-hint span { color: var(--correct); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">Elementary · A1–A2</div>
+  <h1>Present Simple & Present Continuous</h1>
+  <p>Practice using <em>am / is / are</em> and <em>do / does</em> correctly in different situations.</p>
+</header>
+
+<div class="page">
+
+  <!-- ── Grammar Reference ── -->
+  <div class="grammar-box">
+    <h2><span class="icon">📖</span> Quick Grammar Guide</h2>
+    <div class="grammar-grid">
+
+      <div class="grammar-card">
+        <h3>To Be – Present Simple</h3>
+        <table>
+          <tr><td>I</td><td><strong>am</strong> (I'm)</td></tr>
+          <tr><td>He / She / It</td><td><strong>is</strong> (He's)</td></tr>
+          <tr><td>You / We / They</td><td><strong>are</strong> (You're)</td></tr>
+        </table>
+        <div class="example">Use for: <strong>identity, feelings, nationality, description</strong><br>
+        "She <strong>is</strong> a teacher." &nbsp;·&nbsp; "They <strong>are</strong> tired."</div>
+      </div>
+
+      <div class="grammar-card">
+        <h3>To Be – Present Continuous</h3>
+        <table>
+          <tr><td>I</td><td><strong>am</strong> + verb‑ing</td></tr>
+          <tr><td>He / She / It</td><td><strong>is</strong> + verb‑ing</td></tr>
+          <tr><td>You / We / They</td><td><strong>are</strong> + verb‑ing</td></tr>
+        </table>
+        <div class="example">Use for: <strong>actions happening right now</strong><br>
+        "She <strong>is working</strong>." &nbsp;·&nbsp; "They <strong>are eating</strong>."</div>
+      </div>
+
+      <div class="grammar-card">
+        <h3>Do / Does – Questions</h3>
+        <table>
+          <tr><td>I / You / We / They</td><td><strong>Do</strong> you …?</td></tr>
+          <tr><td>He / She / It</td><td><strong>Does</strong> she …?</td></tr>
+        </table>
+        <div class="example">Use for: <strong>habits, routines, preferences, facts</strong><br>
+        "<strong>Do</strong> you like coffee?" &nbsp;·&nbsp; "<strong>Does</strong> he play tennis?"</div>
+      </div>
+
+      <div class="grammar-card">
+        <h3>Key Rule: Don't Mix Them!</h3>
+        <div class="example" style="margin-top:0">
+          ✅ "<strong>Are</strong> you tired?" (state / feeling)<br>
+          ❌ "Do you tired?"<br><br>
+          ✅ "<strong>Do</strong> you work here?" (habit)<br>
+          ❌ "Are you work here?"<br><br>
+          ✅ "She <strong>is</strong> sleeping." (now)<br>
+          ❌ "She does sleeping."
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════
+       EXERCISE 1 – Choose the correct form
+  ════════════════════════════════════ -->
+  <div class="section" id="ex1">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div>
+        <h2>Choose the Correct Word</h2>
+        <p>Click the best option to complete each sentence.</p>
+      </div>
+    </div>
+
+    <!-- Each item: data-answer = correct option text -->
+    <div class="item" data-answer="is">
+      <div class="item-num">1</div>
+      <div class="item-body">
+        <label>My brother _____ a student at university.</label>
+        <div class="options">
+          <button class="option-btn" data-val="do">do</button>
+          <button class="option-btn" data-val="does">does</button>
+          <button class="option-btn" data-val="is">is</button>
+          <button class="option-btn" data-val="are">are</button>
+        </div>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>is</span></div>
+      </div>
+    </div>
+
+    <div class="item" data-answer="Do">
+      <div class="item-num">2</div>
+      <div class="item-body">
+        <label>_____ you like football?</label>
+        <div class="options">
+          <button class="option-btn" data-val="Are">Are</button>
+          <button class="option-btn" data-val="Is">Is</button>
+          <button class="option-btn" data-val="Do">Do</button>
+          <button class="option-btn" data-val="Does">Does</button>
+        </div>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>Do</span></div>
+      </div>
+    </div>
+
+    <div class="item" data-answer="are">
+      <div class="item-num">3</div>
+      <div class="item-body">
+        <label>Look! The children _____ playing in the garden right now.</label>
+        <div class="options">
+          <button class="option-btn" data-val="do">do</button>
+          <button class="option-btn" data-val="does">does</button>
+          <button class="option-btn" data-val="is">is</button>
+          <button class="option-btn" data-val="are">are</button>
+        </div>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>are</span></div>
+      </div>
+    </div>
+
+    <div class="item" data-answer="Does">
+      <div class="item-num">4</div>
+      <div class="item-body">
+        <label>_____ your mother work in a hospital?</label>
+        <div class="options">
+          <button class="option-btn" data-val="Is">Is</button>
+          <button class="option-btn" data-val="Are">Are</button>
+          <button class="option-btn" data-val="Do">Do</button>
+          <button class="option-btn" data-val="Does">Does</button>
+        </div>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>Does</span></div>
+      </div>
+    </div>
+
+    <div class="item" data-answer="am">
+      <div class="item-num">5</div>
+      <div class="item-body">
+        <label>I _____ very happy today. It's my birthday!</label>
+        <div class="options">
+          <button class="option-btn" data-val="do">do</button>
+          <button class="option-btn" data-val="does">does</button>
+          <button class="option-btn" data-val="am">am</button>
+          <button class="option-btn" data-val="are">are</button>
+        </div>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>am</span></div>
+      </div>
+    </div>
+
+    <div class="item" data-answer="is">
+      <div class="item-num">6</div>
+      <div class="item-body">
+        <label>She _____ talking on the phone at the moment.</label>
+        <div class="options">
+          <button class="option-btn" data-val="do">do</button>
+          <button class="option-btn" data-val="does">does</button>
+          <button class="option-btn" data-val="is">is</button>
+          <button class="option-btn" data-val="are">are</button>
+        </div>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>is</span></div>
+      </div>
+    </div>
+
+    <div class="item" data-answer="do">
+      <div class="item-num">7</div>
+      <div class="item-body">
+        <label>What time _____ you usually wake up?</label>
+        <div class="options">
+          <button class="option-btn" data-val="is">is</button>
+          <button class="option-btn" data-val="are">are</button>
+          <button class="option-btn" data-val="do">do</button>
+          <button class="option-btn" data-val="does">does</button>
+        </div>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>do</span></div>
+      </div>
+    </div>
+
+    <div class="item" data-answer="are">
+      <div class="item-num">8</div>
+      <div class="item-body">
+        <label>We _____ from Poland. We're on holiday here.</label>
+        <div class="options">
+          <button class="option-btn" data-val="do">do</button>
+          <button class="option-btn" data-val="does">does</button>
+          <button class="option-btn" data-val="is">is</button>
+          <button class="option-btn" data-val="are">are</button>
+        </div>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>are</span></div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="checkMC('ex1')">Check Answers</button>
+      <button class="btn btn-secondary" onclick="resetMC('ex1')">Try Again</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════
+       EXERCISE 2 – Fill in the blank
+  ════════════════════════════════════ -->
+  <div class="section" id="ex2">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div>
+        <h2>Fill in the Blank</h2>
+        <p>Write <em>am, is, are, do,</em> or <em>does</em> in each gap.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-num">1</div>
+      <div class="item-body">
+        <label>Tom and Lisa _____ watching a film right now.
+          <input class="blank" type="text" data-answer="are" placeholder="___">
+        </label>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>are</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-num">2</div>
+      <div class="item-body">
+        <label>_____ your sister speak Spanish?
+          <input class="blank" type="text" data-answer="Does" placeholder="___">
+        </label>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>Does</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-num">3</div>
+      <div class="item-body">
+        <label>I _____ not tired. I feel great!
+          <input class="blank" type="text" data-answer="am" placeholder="___">
+        </label>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>am</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-num">4</div>
+      <div class="item-body">
+        <label>_____ you do your homework every day?
+          <input class="blank" type="text" data-answer="Do" placeholder="___">
+        </label>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>Do</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-num">5</div>
+      <div class="item-body">
+        <label>Where _____ your parents from?
+          <input class="blank" type="text" data-answer="are" placeholder="___">
+        </label>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>are</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-num">6</div>
+      <div class="item-body">
+        <label>The cat _____ sleeping on my bed right now.
+          <input class="blank" type="text" data-answer="is" placeholder="___">
+        </label>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>is</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-num">7</div>
+      <div class="item-body">
+        <label>_____ you happy with your new job?
+          <input class="blank" type="text" data-answer="Are" placeholder="___">
+        </label>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>Are</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-num">8</div>
+      <div class="item-body">
+        <label>He _____ not eat meat. He's vegetarian.
+          <input class="blank" type="text" data-answer="does" placeholder="___">
+        </label>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>does</span></div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="checkFill('ex2')">Check Answers</button>
+      <button class="btn btn-secondary" onclick="resetFill('ex2')">Try Again</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════
+       EXERCISE 3 – Dropdown in context
+  ════════════════════════════════════ -->
+  <div class="section" id="ex3">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div>
+        <h2>Complete the Dialogue</h2>
+        <p>Choose the correct form from the dropdown menu.</p>
+      </div>
+    </div>
+
+    <p style="font-size:14px;color:var(--text-muted);margin-bottom:18px;font-style:italic;">
+      Anna meets her new neighbour, Ben. Complete their conversation.
+    </p>
+
+    <!-- dialogue items -->
+    <div class="item">
+      <div class="item-num">1</div>
+      <div class="item-body">
+        <label>Anna: Hi! I
+          <select class="inline-select" data-answer="am">
+            <option value="">choose</option>
+            <option>am</option><option>is</option><option>are</option><option>do</option><option>does</option>
+          </select>
+          Anna. I live next door.
+        </label>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>am</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-num">2</div>
+      <div class="item-body">
+        <label>Ben: Nice to meet you! Where
+          <select class="inline-select" data-answer="are">
+            <option value="">choose</option>
+            <option>am</option><option>is</option><option>are</option><option>do</option><option>does</option>
+          </select>
+          you from?
+        </label>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>are</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-num">3</div>
+      <div class="item-body">
+        <label>Anna: I'm from Kyiv. What
+          <select class="inline-select" data-answer="do">
+            <option value="">choose</option>
+            <option>am</option><option>is</option><option>are</option><option>do</option><option>does</option>
+          </select>
+          you do for work?
+        </label>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>do</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-num">4</div>
+      <div class="item-body">
+        <label>Ben: I
+          <select class="inline-select" data-answer="am">
+            <option value="">choose</option>
+            <option>am</option><option>is</option><option>are</option><option>do</option><option>does</option>
+          </select>
+          a graphic designer.
+        </label>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>am</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-num">5</div>
+      <div class="item-body">
+        <label>Anna:
+          <select class="inline-select" data-answer="Does">
+            <option value="">choose</option>
+            <option>Am</option><option>Is</option><option>Are</option><option>Do</option><option>Does</option>
+          </select>
+          your wife work here too?
+        </label>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>Does</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-num">6</div>
+      <div class="item-body">
+        <label>Ben: No, she
+          <select class="inline-select" data-answer="is">
+            <option value="">choose</option>
+            <option>am</option><option>is</option><option>are</option><option>do</option><option>does</option>
+          </select>
+          a doctor. She works at the hospital.
+        </label>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>is</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-num">7</div>
+      <div class="item-body">
+        <label>Anna: Oh, look — the kids
+          <select class="inline-select" data-answer="are">
+            <option value="">choose</option>
+            <option>am</option><option>is</option><option>are</option><option>do</option><option>does</option>
+          </select>
+          playing together already!
+        </label>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>are</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-num">8</div>
+      <div class="item-body">
+        <label>Ben: Great!
+          <select class="inline-select" data-answer="Do">
+            <option value="">choose</option>
+            <option>Am</option><option>Is</option><option>Are</option><option>Do</option><option>Does</option>
+          </select>
+          you want a coffee?
+        </label>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>Do</span></div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="checkDropdown('ex3')">Check Answers</button>
+      <button class="btn btn-secondary" onclick="resetDropdown('ex3')">Try Again</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════
+       EXERCISE 4 – Error Correction
+  ════════════════════════════════════ -->
+  <div class="section" id="ex4">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div>
+        <h2>Correct the Mistake</h2>
+        <p>Each sentence has one mistake. Type the correct word in the box.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-num">1</div>
+      <div class="item-body">
+        <label>
+          ❌ "Do you tired after work?"<br>
+          ✏️ Replace <em>Do</em> with:
+          <input class="blank" type="text" data-answer="Are" placeholder="___">
+        </label>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>Are</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-num">2</div>
+      <div class="item-body">
+        <label>
+          ❌ "She is work in a bank."<br>
+          ✏️ Replace <em>is</em> with:
+          <input class="blank" type="text" data-answer="works" placeholder="___">
+        </label>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>works</span> (or "She works" / remove "is")</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-num">3</div>
+      <div class="item-body">
+        <label>
+          ❌ "Does he is a good teacher?"<br>
+          ✏️ Replace <em>Does</em> with:
+          <input class="blank" type="text" data-answer="Is" placeholder="___">
+        </label>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>Is</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-num">4</div>
+      <div class="item-body">
+        <label>
+          ❌ "They are not like coffee."<br>
+          ✏️ Replace <em>are</em> with:
+          <input class="blank" type="text" data-answer="do" placeholder="___">
+        </label>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>do</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-num">5</div>
+      <div class="item-body">
+        <label>
+          ❌ "I am go to school every day."<br>
+          ✏️ Replace <em>am</em> with:
+          <input class="blank" type="text" data-answer="go" placeholder="___">
+        </label>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: remove <span>am</span> (→ "I go to school…")</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-num">6</div>
+      <div class="item-body">
+        <label>
+          ❌ "Does the children playing outside?"<br>
+          ✏️ Replace <em>Does</em> with:
+          <input class="blank" type="text" data-answer="Are" placeholder="___">
+        </label>
+        <div class="feedback-inline"></div>
+        <div class="answer-hint">Correct answer: <span>Are</span></div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="checkFill('ex4')">Check Answers</button>
+      <button class="btn btn-secondary" onclick="resetFill('ex4')">Try Again</button>
+    </div>
+  </div>
+
+  <!-- ── Global score ── -->
+  <div class="btn-row" style="max-width:820px;margin:32px auto 0;padding:0 20px;">
+    <button class="btn btn-primary" style="font-size:15px;padding:14px 36px" onclick="checkAll()">✓ Check All Exercises</button>
+    <button class="btn btn-secondary" onclick="resetAll()">↺ Reset Everything</button>
+  </div>
+
+</div><!-- /page -->
+
+<!-- Result panel -->
+<div id="result-panel">
+  <div class="result-card">
+    <h2>Exercise Complete! 🎉</h2>
+    <div class="big-score" id="final-score">–</div>
+    <p id="final-msg"></p>
+  </div>
+</div>
+
+<script>
+/* ──────────────────────────────────────
+   Utility
+────────────────────────────────────── */
+function norm(s){ return s.trim().toLowerCase(); }
+
+const msgs = [
+  "Keep practising – you'll get there! 💪",
+  "Good effort! Review the grammar box and try again.",
+  "Not bad! A little more practice and you'll be great.",
+  "Well done! You know your grammar well! 🌟",
+  "Excellent! Perfect score – you're a grammar star! ⭐"
+];
+
+/* ──────────────────────────────────────
+   Multiple Choice (Exercise 1)
+────────────────────────────────────── */
+function checkMC(secId){
+  const sec = document.getElementById(secId);
+  sec.querySelectorAll('.item').forEach(item => {
+    const answer = item.dataset.answer;
+    const btns   = item.querySelectorAll('.option-btn');
+    const fb     = item.querySelector('.feedback-inline');
+    const hint   = item.querySelector('.answer-hint');
+    let chosen   = null;
+    btns.forEach(b => { if(b.classList.contains('selected')) chosen = b; });
+
+    btns.forEach(b => b.style.pointerEvents = 'none');
+
+    if(!chosen){
+      fb.textContent = 'Please select an answer.';
+      fb.className = 'feedback-inline show incorrect';
+      hint.classList.add('show');
+      return;
+    }
+
+    if(norm(chosen.dataset.val) === norm(answer)){
+      chosen.classList.add('correct');
+      fb.textContent = '✓ Correct!';
+      fb.className = 'feedback-inline show correct';
+    } else {
+      chosen.classList.add('incorrect');
+      fb.textContent = '✗ Not quite.';
+      fb.className = 'feedback-inline show incorrect';
+      // reveal correct
+      btns.forEach(b => { if(norm(b.dataset.val)===norm(answer)) b.classList.add('reveal-correct'); });
+      hint.classList.add('show');
+    }
+  });
+}
+
+function resetMC(secId){
+  const sec = document.getElementById(secId);
+  sec.querySelectorAll('.option-btn').forEach(b => {
+    b.className = 'option-btn';
+    b.style.pointerEvents = '';
+  });
+  sec.querySelectorAll('.feedback-inline').forEach(f => f.className = 'feedback-inline');
+  sec.querySelectorAll('.answer-hint').forEach(h => h.classList.remove('show'));
+}
+
+document.querySelectorAll('.option-btn').forEach(btn => {
+  btn.addEventListener('click', function(){
+    const item = this.closest('.item');
+    item.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+    this.classList.add('selected');
+  });
+});
+
+/* ──────────────────────────────────────
+   Fill-in-blank (Exercises 2 & 4)
+────────────────────────────────────── */
+function checkFill(secId){
+  const sec = document.getElementById(secId);
+  sec.querySelectorAll('.blank').forEach(inp => {
+    const answer = inp.dataset.answer;
+    const fb     = inp.closest('.item-body').querySelector('.feedback-inline');
+    const hint   = inp.closest('.item-body').querySelector('.answer-hint');
+    inp.disabled = true;
+
+    if(norm(inp.value) === norm(answer)){
+      inp.classList.add('correct');
+      fb.textContent = '✓ Correct!';
+      fb.className = 'feedback-inline show correct';
+    } else {
+      inp.classList.add('incorrect');
+      fb.textContent = '✗ Check the answer.';
+      fb.className = 'feedback-inline show incorrect';
+      hint.classList.add('show');
+    }
+  });
+}
+
+function resetFill(secId){
+  const sec = document.getElementById(secId);
+  sec.querySelectorAll('.blank').forEach(inp => {
+    inp.value = '';
+    inp.disabled = false;
+    inp.className = 'blank';
+  });
+  sec.querySelectorAll('.feedback-inline').forEach(f => f.className = 'feedback-inline');
+  sec.querySelectorAll('.answer-hint').forEach(h => h.classList.remove('show'));
+}
+
+/* ──────────────────────────────────────
+   Dropdown (Exercise 3)
+────────────────────────────────────── */
+function checkDropdown(secId){
+  const sec = document.getElementById(secId);
+  sec.querySelectorAll('.inline-select').forEach(sel => {
+    const answer = sel.dataset.answer;
+    const fb     = sel.closest('.item-body').querySelector('.feedback-inline');
+    const hint   = sel.closest('.item-body').querySelector('.answer-hint');
+    sel.disabled = true;
+
+    if(norm(sel.value) === norm(answer)){
+      sel.classList.add('correct');
+      fb.textContent = '✓ Correct!';
+      fb.className = 'feedback-inline show correct';
+    } else {
+      sel.classList.add('incorrect');
+      fb.textContent = '✗ Not quite.';
+      fb.className = 'feedback-inline show incorrect';
+      hint.classList.add('show');
+    }
+  });
+}
+
+function resetDropdown(secId){
+  const sec = document.getElementById(secId);
+  sec.querySelectorAll('.inline-select').forEach(sel => {
+    sel.value = '';
+    sel.disabled = false;
+    sel.className = 'inline-select';
+  });
+  sec.querySelectorAll('.feedback-inline').forEach(f => f.className = 'feedback-inline');
+  sec.querySelectorAll('.answer-hint').forEach(h => h.classList.remove('show'));
+}
+
+/* ──────────────────────────────────────
+   Check All & Score
+────────────────────────────────────── */
+function checkAll(){
+  checkMC('ex1');
+  checkFill('ex2');
+  checkDropdown('ex3');
+  checkFill('ex4');
+
+  // Count
+  let correct = 0, total = 0;
+
+  document.querySelectorAll('.option-btn.correct, .option-btn.reveal-correct').forEach(b => {
+    if(b.classList.contains('correct')) correct++;
+  });
+  document.querySelectorAll('#ex1 .item').forEach(() => total++);
+
+  document.querySelectorAll('#ex2 .blank, #ex4 .blank').forEach(inp => {
+    total++;
+    if(inp.classList.contains('correct')) correct++;
+  });
+
+  document.querySelectorAll('#ex3 .inline-select').forEach(sel => {
+    total++;
+    if(sel.classList.contains('correct')) correct++;
+  });
+
+  const panel = document.getElementById('result-panel');
+  const idx = Math.min(4, Math.floor((correct/total)*5));
+  document.getElementById('final-score').textContent = correct + ' / ' + total;
+  document.getElementById('final-msg').textContent = msgs[idx];
+  panel.style.display = 'block';
+  panel.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function resetAll(){
+  resetMC('ex1');
+  resetFill('ex2');
+  resetDropdown('ex3');
+  resetFill('ex4');
+  document.getElementById('result-panel').style.display = 'none';
+}
+</script>
+</body>
+</html>
